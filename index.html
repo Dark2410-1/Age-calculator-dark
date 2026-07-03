@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xronograf — Yosh Kalkulyatori</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-grid"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo">⏱ <span>Xronograf</span></div>
+    <p class="tagline mono">yosh &amp; vaqt kalkulyatori</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow mono">// aniq yosh hisoblagich</span>
+    <h1>Tug'ilgan kuningizdan<br>bugungi kungacha — <span class="accent">to'liq hisob-kitob</span>.</h1>
+    <p class="hero-sub">Tug'ilgan sanangizni kiriting — yosh, kunlar, keyingi tug'ilgan kuningizgacha qolgan vaqt va yana ko'plab qiziqarli statistikani soniyada ko'rasiz.</p>
+  </section>
+
+  <section class="calc-panel" id="calcPanel">
+    <div class="calc-grid">
+
+      <!-- FORM -->
+      <form class="form-card" id="ageForm" novalidate>
+        <p class="card-label mono">01 — sanani kiriting</p>
+
+        <div class="field">
+          <label for="birthDate">Tug'ilgan sana</label>
+          <input type="date" id="birthDate" name="birthDate" required>
+        </div>
+
+        <div class="field">
+          <label for="compareDate">Hisoblash sanasi <span class="opt">(ixtiyoriy)</span></label>
+          <input type="date" id="compareDate" name="compareDate">
+          <p class="hint">Bo'sh qoldirsangiz, bugungi sana bilan hisoblanadi.</p>
+        </div>
+
+        <button type="submit" class="btn-calc">
+          <span>Yoshni hisoblash</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+
+        <p class="error-msg mono" id="errorMsg" role="alert"></p>
+      </form>
+
+      <!-- DIAL / RESULT -->
+      <div class="dial-card" id="dialCard">
+        <p class="card-label mono">02 — natija</p>
+
+        <div class="dial-wrap">
+          <svg class="dial-svg" viewBox="0 0 220 220">
+            <circle class="dial-track" cx="110" cy="110" r="96"></circle>
+            <circle class="dial-progress" id="dialProgress" cx="110" cy="110" r="96"></circle>
+            <g class="dial-ticks" id="dialTicks"></g>
+          </svg>
+          <div class="dial-center">
+            <span class="dial-number" id="dialYears">—</span>
+            <span class="dial-unit mono">YOSH</span>
+          </div>
+        </div>
+
+        <p class="dial-caption mono" id="dialCaption">sanani kiritib hisoblang</p>
+
+        <div class="breakdown" id="breakdown">
+          <div class="bd-item">
+            <span class="bd-num" id="bdYears">0</span>
+            <span class="bd-label mono">yil</span>
+          </div>
+          <div class="bd-item">
+            <span class="bd-num" id="bdMonths">0</span>
+            <span class="bd-label mono">oy</span>
+          </div>
+          <div class="bd-item">
+            <span class="bd-num" id="bdDays">0</span>
+            <span class="bd-label mono">kun</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="stats-section" id="statsSection">
+    <span class="section-tag mono">03 — batafsil statistika</span>
+    <div class="stats-grid" id="statsGrid">
+
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <span class="stat-value mono" id="statTotalDays">—</span>
+        <span class="stat-label">jami yashagan kun</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <span class="stat-value mono" id="statTotalHours">—</span>
+        <span class="stat-label">jami soat</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">💓</div>
+        <span class="stat-value mono" id="statTotalMinutes">—</span>
+        <span class="stat-label">jami daqiqa</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🎂</div>
+        <span class="stat-value mono" id="statNextBday">—</span>
+        <span class="stat-label">keyingi tug'ilgan kunga qolgan kun</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📆</div>
+        <span class="stat-value mono" id="statWeekday">—</span>
+        <span class="stat-label">tug'ilgan hafta kuni</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">♈</div>
+        <span class="stat-value mono" id="statZodiac">—</span>
+        <span class="stat-label">zodiak belgisi</span>
+      </div>
+
+    </div>
+
+    <div class="life-card" id="lifeCard">
+      <div class="life-head">
+        <p class="card-label mono">hayot yo'li <span class="opt">(o'rtacha 73 yil hisobida)</span></p>
+        <span class="life-percent mono" id="lifePercent">0%</span>
+      </div>
+      <div class="life-bar">
+        <div class="life-bar-fill" id="lifeBarFill"></div>
+      </div>
+      <p class="life-note mono" id="lifeNote">—</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer mono">
+  Xronograf — vaqtni his qiling.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
